@@ -23,7 +23,12 @@ ln -s /Users/dw/repos/weibeld/owl/prototype/owl ~/.local/bin/owl
 ## Usage
 
 ```
-owl         # Create a new note and open it in Vim
-owl edit    # Select an existing note with fzf and open it in Vim
-owl touch   # Create a new note without opening Vim (content from stdin, if any)
+Usage: owl [option]
+
+Create a new note and open it in Vim.
+
+Options:
+  --edit      Select an existing note with fzf and open it in Vim
+  --touch     Create a new note without opening Vim (reads from stdin)
+  -h, --help  Show this help message
 ```

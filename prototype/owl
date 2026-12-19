@@ -1,12 +1,31 @@
 #!/bin/bash
 
+usage() {
+  cat <<EOF
+Usage: owl [option]
+
+Create a new note and open it in Vim.
+
+Options:
+  --edit      Select an existing note with fzf and open it in Vim
+  --touch     Create a new note without opening Vim (reads from stdin)
+  -h, --help  Show this help message
+EOF
+}
+
+case "$1" in
+  ""|--edit|--touch) ;;
+  -h|--help) usage; exit 0 ;;
+  *) echo "Unknown option: $1" >&2; usage >&2; exit 1 ;;
+esac
+
 config="$HOME/.config/owl/config.ini"
 [[ -f "$config" ]] || { echo "Config file not found: $config" >&2; exit 1; }
 dir=$(grep '^dir=' "$config" | cut -d= -f2-)
 [[ -n "$dir" ]] || { echo "'dir' not configured in $config" >&2; exit 1; }
 [[ -d "$dir" ]] || { echo "Directory does not exist: $dir" >&2; exit 1; }
 
-if [[ "$1" == "edit" ]]; then
+if [[ "$1" == "--edit" ]]; then
   file=$(for f in "$dir"/*.md; do
     name=$(basename "$f")
     printf '%s\t%s  %s\n' "$name" "$(date -r "${name%.md}" '+%Y-%m-%d %H:%M')" "$(tr '\n' ' ' < "$f")"
@@ -17,7 +36,7 @@ if [[ "$1" == "edit" ]]; then
   exit 0
 fi
 file="$dir/$(date +%s).md"
-if [[ "$1" == "touch" ]]; then
+if [[ "$1" == "--touch" ]]; then
   if [[ -t 0 ]]; then
     touch "$file"
   else
