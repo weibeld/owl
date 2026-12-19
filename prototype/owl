@@ -17,6 +17,15 @@ if [[ "$1" == "edit" ]]; then
   exit 0
 fi
 file="$dir/$(date +%s).md"
+if [[ "$1" == "touch" ]]; then
+  if [[ -t 0 ]]; then
+    touch "$file"
+  else
+    cat > "$file"
+  fi
+  echo "Created $(basename "$file")"
+  exit 0
+fi
 vim "$file"
 if [[ ! -f "$file" ]] || [[ -z "$(tr -d '[:space:]' < "$file")" ]]; then
   rm -f "$file"

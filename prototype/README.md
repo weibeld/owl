@@ -19,3 +19,11 @@ dir=/Users/dw/repos/weibeld/owl-data
 ```bash
 ln -s /Users/dw/repos/weibeld/owl/prototype/owl ~/.local/bin/owl
 ```
+
+## Usage
+
+```
+owl         # Create a new note and open it in Vim
+owl edit    # Select an existing note with fzf and open it in Vim
+owl touch   # Create a new note without opening Vim (content from stdin, if any)
+```
